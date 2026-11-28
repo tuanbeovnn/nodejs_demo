@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: nodejs-demo
-          image: 983723683278.dkr.ecr.eu-north-1.amazonaws.com/nodejs-demo:1.0.0
+          image: 983723683278.dkr.ecr.eu-north-1.amazonaws.com/nodejs-demo:1.0.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
