@@ -22,16 +22,27 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
+        
+stage('Checkout') {
+    steps {
+        checkout scm
 
-                script {
-                    env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.GIT_COMMIT.take(8)}"
-                    env.IMAGE_URI = "${env.ECR_REGISTRY}/${env.ECR_REPOSITORY}:${env.IMAGE_TAG}"
-                }
-            }
+        script {
+            def gitCommit = sh(
+                script: 'git rev-parse --short=8 HEAD',
+                returnStdout: true
+            ).trim()
+
+            env.IMAGE_TAG = "${env.BUILD_NUMBER}-${gitCommit}"
+            env.IMAGE_URI = "${env.ECR_REGISTRY}/${env.ECR_REPOSITORY}:${env.IMAGE_TAG}"
+
+            echo "Git Commit: ${gitCommit}"
+            echo "Image Tag: ${env.IMAGE_TAG}"
+            echo "Image URI: ${env.IMAGE_URI}"
         }
+    }
+}
+
 
         stage('Unit Tests') {
             steps {
